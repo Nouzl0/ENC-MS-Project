@@ -1,0 +1,42 @@
+[project]
+name = "enc-ms-project"
+version = "0.2.0"
+description = "Traffic noise digital twin of Brno: hourly road noise from open traffic data, DTDL twin for Azure Digital Twins, scenarios and Monte Carlo uncertainty."
+readme = "README.md"
+authors = [
+    { name = "Nikolas Nosál", email = "nikolas.nosal@proton.me" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "matplotlib>=3.10",
+    "mystmd>=1.12.0",
+    "numpy>=2.3",
+    "shapely>=2.1",
+]
+
+[project.scripts]
+enc-ms-project = "enc_ms_project:main"
+
+[dependency-groups]
+dev = [
+    "pymupdf>=2.2",
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "SIM"]
+ignore = [
+    "B905",    # zip() without strict=: the zipped sequences have equal length by construction
+    "SIM905",  # "a b c".split() word lists are easier to edit than list literals
+]
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"

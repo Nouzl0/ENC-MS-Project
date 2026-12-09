@@ -1,0 +1,88 @@
+# See docs at: https://mystmd.org/guide/frontmatter
+version: 1
+project:
+  id: ce3ca642-7faf-48b4-a90b-aec99f5f2b59
+
+  title: Traffic Noise Digital Twin of Brno
+  short_title: Brno Traffic Noise Twin
+  subtitle: When and where road noise exceeds the limit, and what helps
+  open_access: false
+
+  authors:
+    - name: Nikolas Nosál
+      email: xnosal@mendelu.cz
+      affiliations:
+        - mendelu
+
+  affiliations:
+    - id: mendelu
+      institution: Mendel University in Brno, Faculty of Business and Economics
+
+  keywords:
+    - digital twin
+    - Azure Digital Twins
+    - DTDL
+    - road traffic noise
+    - RLS-90
+    - Monte Carlo simulation
+    - Brno
+
+  bibliography:
+    - references.bib
+
+  numbering:
+    headings: true
+    figure:
+      continue: true
+    table:
+      continue: true
+    equation:
+      continue: true
+
+  parts:
+    abstract: >
+      The official noise map of Brno gives one long-term average per place and is renewed every five
+      years. This seminar paper builds a digital twin of the 3,084 busiest road segments from open
+      data. It estimates the noise at the nearest homes for every hour of the day, shows how certain
+      each result is with a Monte Carlo simulation, and tests five measures. Of 2,417 assessed
+      segments, 1,148 exceed the legal limit at night, and 555 of them also by day. A 30 km/h limit at night
+      combined with fewer trucks would remove 70 % of these exceedances. The model agrees with the
+      official noise map within 1 dB on average.
+
+    acknowledgements: >
+      Course Simulation and Modelling (ENC-MS), Mendel University in Brno. Open data: City of Brno,
+      Brněnské komunikace, Ministry of Health, OpenStreetMap contributors (ODbL).
+
+    availability: >
+      All data are public. Code and data pipeline: github.com/Nouzl0/ENC-MS-Project.
+
+  exports:
+    - format: pdf
+      template: templates/lapreprint-typst
+      output: exports/project.pdf
+      kind: "Simulation and Modelling"
+      short_citation: "Nosál"
+      logo: figures/logo.jpg
+      theme: blue.darken(60%)
+      heading_numbering: "1.1"
+      appendix: true
+
+  toc:
+    - file: index.md
+    - file: introduction.md
+    - file: model.md
+    - file: simulation.md
+    - file: digital-twin.md
+    - file: results.md
+    - file: validation.md
+    - file: conclusion.md
+    - file: appendix.md
+
+site:
+  template: book-theme
+  options:
+    favicon: ~
+    hide_footer_links: true
+    logo_text: Brno Traffic Noise Twin
+  parts:
+    primary_sidebar_footer: " "

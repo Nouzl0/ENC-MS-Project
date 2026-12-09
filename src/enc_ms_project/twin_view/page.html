@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brno traffic noise twin</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+__CSS__</style>
+</head>
+<body>
+<div class="viz-root">
+<header>
+ <h1>Brno traffic noise twin</h1>
+ <p class="sub">Estimated road noise at the nearest homes along every busy street in Brno (3,000 or more vehicles a day).
+ These are model estimates from open data, not measurements. Data downloaded <span id="date"></span>.</p>
+</header>
+<div class="controls" role="group" aria-label="Time">
+ <div class="group">1 · Time<span>play the noise hour by hour</span></div>
+ <label class="ctl">Length
+  <select id="runDays"><option value="1">1 day</option><option value="3">3 days</option><option value="7" selected>1 week</option><option value="14">2 weeks</option></select></label>
+ <label class="ctl">Starts on
+  <select id="startDay"><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option>
+   <option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option><option value="6">Sunday</option></select></label>
+ <div class="buttons"><button type="button" id="play">Play run</button><button type="button" id="restart">Restart</button></div>
+ <label class="ctl run-time">Time <b id="hourLbl"></b>
+  <input id="hour" type="range" min="0" max="167" value="0" aria-valuetext="Day 1, Monday, 00:00">
+  <small class="hint">Drag the slider or press Play. Working days, Saturdays and Sundays each have their own traffic.</small></label>
+</div>
+<div class="controls" role="group" aria-label="What the map shows">
+ <div class="group">2 · Map<span>what the colours show</span></div>
+ <label class="ctl">Show
+  <select id="metric">
+   <option value="hour">Noise in the chosen hour</option>
+   <option value="L16">Day level (06–22)</option>
+   <option value="L8">Night level (22–06)</option>
+   <option value="Lden">Whole-day level (Lden)</option>
+   <option value="over">Streets over the limit</option>
+   <option value="prob">How sure: chance of being over the limit</option>
+   <option value="delta">Change with the measure</option>
+  </select>
+  <small class="hint wide" id="metricHelp"></small></label>
+ <label class="ctl">Legal limit
+  <select id="limit"></select>
+  <small class="hint">Almost every street in Brno is older than 2001, so the first option applies.</small></label>
+</div>
+<div class="controls" role="group" aria-label="Try a measure">
+ <div class="group">3 · Measure<span>what if…</span><button type="button" id="reset">Back to today</button></div>
+ <label class="ctl">Ready-made measure
+  <select id="preset"></select>
+  <small class="hint">Pick one, or change the controls on the right.</small></label>
+ <label class="ctl">Speed limit, all day
+  <select id="cap"><option value="">50 km/h (today)</option><option value="40">40 km/h</option><option value="30">30 km/h</option></select>
+  <small class="hint">On streets that have 50 km/h today.</small></label>
+ <label class="ctl">Speed limit at night
+  <select id="ncap"><option value="">50 km/h (today)</option><option value="40">40 km/h</option><option value="30">30 km/h</option></select>
+  <small class="hint">The same streets, 22:00–06:00 only.</small></label>
+ <label class="ctl">Trucks and buses <b id="heavyLbl"></b>
+  <input id="heavy" type="range" min="0" max="150" step="5" value="100" class="short">
+  <small class="hint">Share of today's trucks and buses.</small></label>
+ <label class="ctl">Road surface <b id="surfLbl"></b>
+  <input id="surf" type="range" min="-5" max="2" step="0.5" value="0" class="short">
+  <small class="hint">Below 0 = quieter asphalt (about −2 dB).</small></label>
+ <label class="ctl">Traffic <b id="volLbl"></b>
+  <input id="vol" type="range" min="50" max="150" step="5" value="100" class="short">
+  <small class="hint">All vehicles, compared with today.</small></label>
+</div>
+<main>
+ <div id="map" role="img" aria-label="Map of Brno streets coloured by estimated noise"></div>
+ <aside>
+  <div class="tiles">
+   <div class="tile"><div class="label">Segments over the limit</div><div class="value" id="tOver"></div><div class="delta" id="tOverD"></div></div>
+   <div class="tile"><div class="label">First-row buildings over the limit</div><div class="value" id="tBld"></div><div class="delta" id="tBldD"></div></div>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div id="detail"><h2>Click a street</h2><p class="muted">Its noise through the day, its traffic and the official noise map value appear here.</p></div>
+  <details open><summary>Ready-made measures compared</summary><div id="scTable"></div></details>
+  <details><summary>Loudest streets at night</summary><div id="topTable"></div></details>
+  <details><summary>How to read this</summary>
+   <p class="muted">Each street shows the noise at the front of its nearest houses. Streets with no house within 60 m are drawn as thin
+   grey lines and are not compared with the limit. The law (Government Regulation 272/2011 Sb.) compares two averages with the limit:
+   the day level (06–22) and the night level (22–06). The hourly view shows <i>when</i> the noise is highest.
+   Your own measures are recalculated in the browser. The uncertainty ranges come from the full simulation and exist only for
+   the ready-made measures.</p>
+  </details>
+ </aside>
+</main>
+</div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+__JS__</script>
+</body>
+</html>
